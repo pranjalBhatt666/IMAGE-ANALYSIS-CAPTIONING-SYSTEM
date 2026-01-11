@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AR Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --scout-green: #1a472a;
+            --scout-dark: #0c2d1c;
+            --scout-light: #2a623d;
+            --wings-white: #f0f0f0;
+            --wings-gold: #d4af37;
+            --titan-red: #8b0000;
+            --titan-skin: #f5d5c1;
+            --wall-stone: #8a8a8a;
+            --text-light: #e8e8e8;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(rgba(10, 20, 15, 0.85), rgba(10, 20, 15, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a472a"/><path d="M0 0L100 100M100 0L0 100" stroke="%230c2d1c" stroke-width="1"/></svg>');
+            color: var(--text-light);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--wings-gold);
+        }
+
+        .scouts-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: var(--scout-green);
+            border-radius: 50%;
+            border: 5px solid var(--wings-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .scouts-logo::before, .scouts-logo::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--wings-white);
+            border-radius: 50%;
+        }
+
+        .scouts-logo::before {
+            width: 60px;
+            height: 60px;
+        }
+
+        .scouts-logo i {
+            font-size: 3rem;
+            color: var(--wings-white);
+            z-index: 2;
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--wings-white);
+            text-shadow: 3px 3px 0 var(--scout-dark);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--wings-gold);
+            text-shadow: 2px 2px 0 var(--scout-dark);
+            font-weight: 500;
+        }
+
+        .motto {
+            font-style: italic;
+            margin-top: 10px;
+            color: var(--wings-white);
+            font-size: 1.1rem;
+        }
+
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .upload-section, .result-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(26, 71, 42, 0.8);
+            border: 3px solid var(--wings-gold);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-section::before, .result-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--wings-gold), transparent);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--wings-gold);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0 var(--scout-dark);
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: var(--wings-gold);
+        }
+
+        .drop-zone {
+            border: 3px dashed var(--wings-gold);
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(12, 45, 28, 0.5);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .drop-zone:hover {
+            background: rgba(12, 45, 28, 0.7);
+            transform: scale(1.02);
+        }
+
+        .drop-zone i {
+            font-size: 3rem;
+            color: var(--wings-gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .drop-zone p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--wings-white);
+        }
+
+        .or {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: var(--wings-gold);
+        }
+
+        .browse-btn {
+            display: inline-block;
+            background: var(--titan-red);
+            color: var(--wings-white);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: 2px solid var(--wings-gold);
+            transition: all 0.3s;
+            text-shadow: 1px 1px 0 var(--scout-dark);
+            font-weight: 500;
+        }
+
+        .browse-btn:hover {
+            background: #a52a2a;
+            transform: translateY(-3px);
+        }
+
+        .mode-select {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid var(--wings-gold);
+            background: rgba(12, 45, 28, 0.7);
+            color: var(--wings-white);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .mode-select option {
+            background: var(--scout-dark);
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+            text-shadow: 1px 1px 0 var(--scout-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-pulse {
+            background: var(--titan-red);
+            color: var(--wings-white);
+            border: 2px solid var(--wings-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-pulse::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-pulse:hover::before {
+            left: 100%;
+        }
+
+        .btn-pulse:hover {
+            background: #a52a2a;
+            transform: translateY(-3px);
+        }
+
+        #clear-btn {
+            background: var(--wall-stone);
+            color: var(--wings-white);
+            border: 2px solid var(--wings-white);
+        }
+
+        #clear-btn:hover {
+            background: #6e6e6e;
+            transform: translateY(-3px);
+        }
+
+        .preview-container {
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        #preview-image {
+            max-width: 100%;
+            max-height: 250px;
+            border: 3px solid var(--wings-gold);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .prediction-result {
+            background: rgba(12, 45, 28, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid var(--wings-gold);
+            display: none;
+        }
+
+        .prediction-text {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--wings-white);
+            line-height: 1.5;
+        }
+
+        .caption-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .small-btn {
+            padding: 8px 18px;
+            font-size: 1rem;
+            background: var(--scout-light);
+            color: var(--wings-white);
+            border: 2px solid var(--wings-gold);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: 1px 1px 0 var(--scout-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .small-btn:hover {
+            background: var(--scout-green);
+            transform: translateY(-3px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+
+        .scouts-emblem {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: rotate 3s linear infinite;
+        }
+
+        .emblem-ring {
+            width: 100%;
+            height: 100%;
+            border: 5px solid var(--wings-gold);
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .emblem-ring::before, .emblem-ring::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--wings-white);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .emblem-ring::after {
+            width: 60px;
+            height: 60px;
+        }
+
+        .emblem-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--wings-white);
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.3rem;
+            color: var(--wings-gold);
+            text-shadow: 2px 2px 0 var(--scout-dark);
+        }
+
+        .info-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(26, 71, 42, 0.8);
+            border: 3px solid var(--wings-gold);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--wings-gold), transparent);
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            color: var(--wings-gold);
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 0 var(--scout-dark);
+            font-family: 'Cinzel', serif;
+        }
+
+        .info-content {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .info-content p {
+            margin-bottom: 10px;
+        }
+
+        .history-section {
+            background: rgba(26, 71, 42, 0.8);
+            border: 3px solid var(--wings-gold);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: none;
+        }
+
+        .history-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--wings-gold), transparent);
+        }
+
+        .history-title {
+            font-size: 1.8rem;
+            color: var(--wings-gold);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 0 var(--scout-dark);
+            font-family: 'Cinzel', serif;
+        }
+
+        .history-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .history-item {
+            background: rgba(12, 45, 28, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+            border: 2px solid var(--wings-gold);
+        }
+
+        .history-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 2px solid var(--wings-gold);
+        }
+
+        .history-prediction {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--wings-white);
+        }
+
+        .history-confidence {
+            font-size: 1rem;
+            color: var(--wings-gold);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(12, 45, 28, 0.9);
+            border-top: 3px solid var(--wings-gold);
+            margin-top: 30px;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            color: var(--wings-white);
+            text-shadow: 1px 1px 0 var(--scout-dark);
+        }
+
+        .footer-text a {
+            color: var(--wings-gold);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-text a:hover {
+            color: var(--wings-white);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .game-area, .info-section {
+                flex-direction: column;
+            }
+            
+            .scouts-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .scouts-logo i {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Objects Detection Styles */
+        .objects-section {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(12, 45, 28, 0.6);
+            border-radius: 5px;
+            border: 1px solid var(--wings-gold);
+        }
+
+        .objects-title {
+            font-size: 1rem;
+            color: var(--wings-gold);
+            text-align: center;
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .objects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .object-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            background: rgba(26, 71, 42, 0.8);
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+
+        .object-name {
+            color: var(--wings-white);
+            text-transform: capitalize;
+        }
+
+        .object-confidence {
+            color: var(--wings-gold);
+            font-weight: 500;
+        }
+
+        /* Caption Battle Styles */
+        .battle-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(139, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 2px solid var(--wings-gold);
+        }
+
+        .battle-title {
+            font-size: 1.3rem;
+            color: var(--wings-gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            text-shadow: 2px 2px 0 var(--scout-dark);
+        }
+
+        .battle-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .battle-option {
+            background: rgba(12, 45, 28, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            border: 2px solid var(--wings-gold);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .battle-option:hover {
+            background: rgba(12, 45, 28, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .battle-option.winner {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .battle-caption {
+            font-size: 1.1rem;
+            color: var(--wings-white);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .battle-vote-btn {
+            margin: 5px 0;
+        }
+
+        .vote-count {
+            font-size: 0.9rem;
+            color: var(--wings-gold);
+            font-weight: 500;
+        }
+
+        .battle-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(26, 71, 42, 0.9);
+            border-radius: 8px;
+            border: 2px solid var(--wings-gold);
+        }
+
+        .winner-title {
+            font-size: 1.2rem;
+            color: var(--wings-gold);
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .winner-display {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--wings-white);
+        }
+
+        /* Radar Scan Progress for Battle Mode */
+        .radar-loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .radar-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at center, transparent 60%, rgba(212, 175, 55, 0.1) 100%),
+                conic-gradient(from 0deg, transparent, var(--wings-gold), transparent);
+            border: 3px solid var(--wings-gold);
+            overflow: hidden;
+        }
+
+        .radar-sweep {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg, transparent, var(--titan-red), transparent 30deg);
+            animation: radarRotate 2s linear infinite;
+            border-radius: 50%;
+        }
+
+        .radar-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--titan-red);
+            border-radius: 50%;
+            animation: radarPulse 1.5s ease-in-out infinite;
+        }
+
+        .radar-dot:nth-child(1) { top: 20%; left: 50%; animation-delay: 0s; }
+        .radar-dot:nth-child(2) { top: 50%; left: 20%; animation-delay: 0.5s; }
+        .radar-dot:nth-child(3) { top: 70%; left: 70%; animation-delay: 1s; }
+
+        @keyframes radarRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes radarPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="scouts-logo">
+                <i class="fas fa-crosshairs"></i>
+            </div>
+            <h1 class="title">AR INTELLIGENCE</h1>
+            <p class="subtitle">IMAGE ANALYSIS & CAPTIONING SYSTEM</p>
+            <p class="motto">"Dedicate your heart and soul!"</p>
+        </div>
+
+        <div class="game-area">
+            <div class="upload-section">
+                <h2 class="section-title">UPLOAD IMAGE</h2>
+
+                <form id="upload-form" method="POST" enctype="multipart/form-data" action="/">
+                    <div class="drop-zone" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>DRAG & DROP IMAGE HERE</p>
+                        <span class="or">OR</span>
+                        <label for="file-upload" class="browse-btn">BROWSE FILES</label>
+                        <input id="file-upload" name="image" type="file" accept="image/*" required style="display: none;" />
+                    </div>
+                    
+                    <select name="mode" id="mode-select" class="mode-select">
+                        <option value="normal">Standard Analysis</option>
+                        <option value="detailed">Detailed analysis</option>
+                        <option value="funny">Humorous Assessment</option>
+                        <option value="short">Brief Summary</option>
+                        <option value="instagram">Instagram Tags</option>
+                    </select>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="predict-btn" class="btn btn-pulse">
+                            <i class="fas fa-search"></i>
+                            ANALYZE IMAGE
+                        </button>
+                        <button type="button" id="battle-btn" class="btn">
+                            <i class="fas fa-trophy"></i>
+                            CAPTION BATTLE
+                        </button>
+                        <button type="button" id="clear-btn" class="btn">
+                            <i class="fas fa-eraser"></i>
+                            CLEAR
+                        </button>
+                        <input type="hidden" name="battle" id="battle-mode" value="false">
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-section">
+                <h2 class="section-title">ANALYSIS RESULT</h2>
+                
+                <div class="preview-container" id="preview-container" style="display: {% if image_url %}block{% else %}none{% endif %};">
+                    <img id="preview-image" src="{% if image_url %}{{ image_url }}{% else %}#{% endif %}" alt="Uploaded Image Preview" />
+                </div>
+                
+                <div class="result-content">
+                    <!-- Normal Loading State -->
+                    <div class="loading" id="loading" style="display: none;">
+                        <div class="scouts-emblem">
+                            <div class="emblem-ring"></div>
+                            <div class="emblem-center">
+                                <i class="fas fa-crosshairs"></i>
+                            </div>
+                        </div>
+                        <p class="loading-text">PROCESSING IMAGE...</p>
+                    </div>
+                    
+                    <!-- Battle Loading State -->
+                    <div class="radar-loading" id="battle-loading" style="display: none;">
+                        <div class="radar-container">
+                            <div class="radar-sweep"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-dot"></div>
+                        </div>
+                        <p class="loading-text">SCANNING FOR CAPTION VARIATIONS...</p>
+                    </div>
+                    
+                    <!-- Results State -->
+                    <div class="prediction-result" id="prediction-result" style="display: {% if caption or caption_variations %}block{% else %}none{% endif %};">
+                        
+                        <!-- Normal Mode Result -->
+                        {% if caption %}
+                        <p class="prediction-text" id="prediction-text">
+                            ANALYSIS: {{ caption }}
+                        </p>
+                        {% endif %}
+
+                        <!-- Battle Mode Results -->
+                        {% if caption_variations %}
+                        <div class="battle-section">
+                            <h3 class="battle-title">CAPTION BATTLE - VOTE FOR THE BEST!</h3>
+                            <div class="battle-options">
+                                {% for variation in caption_variations %}
+                                <div class="battle-option" data-caption="{{ variation }}">
+                                    <p class="battle-caption">{{ variation }}</p>
+                                    <button class="battle-vote-btn small-btn">
+                                        <i class="fas fa-vote-yea"></i>
+                                        VOTE
+                                    </button>
+                                    <div class="vote-count">0 votes</div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="battle-results" style="display: none;">
+                                <h4 class="winner-title">BATTLE RESULTS</h4>
+                                <div class="winner-display"></div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Detected Objects Section -->
+                        {% if detected_objects %}
+                        <div class="objects-section">
+                            <h4 class="objects-title">DETECTED OBJECTS</h4>
+                            <div class="objects-list">
+                                {% for obj in detected_objects %}
+                                <div class="object-item">
+                                    <span class="object-name">{{ obj.label }}</span>
+                                    <span class="object-confidence">{{ obj.confidence }}%</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Single set of buttons -->
+                        <div class="caption-actions">
+                            <button type="button" class="small-btn" id="copy-btn">
+                                <i class="fas fa-copy"></i>
+                                COPY
+                            </button>
+                            <button type="button" class="small-btn" id="speak-btn">
+                                <i class="fas fa-volume-up"></i>
+                                SPEAK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-box">
+                <h3 class="info-title">MISSION PROTOCOL</h3>
+                <div class="info-content">
+                    <p>This system uses BLIP and YOLO for image Captioning and Image Detection.</p>
+                    <p>Upload an image for immediate analysis and description.</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3 class="info-title">SYSTEM SPECIFICATIONS</h3>
+                <div class="info-content">
+                    <p>Type: AI vision</p>
+                    <p>Mission: Image Analysis & Description</p>
+                    <p>Output: provides captions</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2 class="history-title">RECENT ANALYSIS REPORTS</h2>
+            <div class="history-items" id="history-items">
+                <!-- History items will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Server data for JS (for history) -->
+    <div id="server-data"
+         data-caption="{{ caption|default('', true)|e }}"
+         data-image-url="{{ image_url|default('', true) }}"
+         data-objects="{{ detected_objects|tojson|default('[]') }}"
+         data-caption-variations="{{ caption_variations|tojson|default('[]') }}"
+         style="display:none;"></div>
+
+    <footer>
+        <p class="footer-text">
+            Developed by Pranjal Bhatt 
+            &nbsp;|&nbsp;
+            <a href="https://github.com/pranjalBhatt666" target="_blank">GITHUB INTELLIGENCE</a>
+        </p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('file-upload');
+const previewContainer = document.getElementById('preview-container');
+const previewImage = document.getElementById('preview-image');
+const loading = document.getElementById('loading');
+const battleLoading = document.getElementById('battle-loading');
+const clearBtn = document.getElementById('clear-btn');
+const dropZone = document.getElementById('drop-zone');
+const predictionResult = document.getElementById('prediction-result');
+const predictionText = document.getElementById('prediction-text');
+const historyItems = document.getElementById('history-items');
+const uploadForm = document.getElementById('upload-form');
+const battleBtn = document.getElementById('battle-btn');
+const battleModeInput = document.getElementById('battle-mode');
+
+// Caption Battle Functionality
+battleBtn.addEventListener('click', function(e) {
+    e.preventDefault(); // Prevent default button behavior
+    
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert('Please select an image first!');
+        return;
+    }
+    
+    // Set battle mode and submit form
+    battleModeInput.value = 'true';
+    
+    // Show battle loading (radar scan)
+    battleLoading.style.display = 'block';
+    loading.style.display = 'none';
+    predictionResult.style.display = 'none';
+    
+    // Submit the form
+    uploadForm.submit();
+});
+
+// Drag and drop functionality
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(12, 45, 28, 0.9)';
+});
+
+['dragleave', 'dragend'].forEach(type => {
+    dropZone.addEventListener(type, () => {
+        dropZone.style.background = 'rgba(12, 45, 28, 0.5)';
+    });
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.style.background = 'rgba(12, 45, 28, 0.5)';
+    
+    if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        handleFileUpload(fileInput.files[0]);
+    }
+});
+
+dropZone.addEventListener('click', () => {
+    fileInput.click();
+});
+
+function handleFileUpload(file) {
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.setAttribute('src', e.target.result);
+            previewContainer.style.display = 'block';
+            predictionResult.style.display = 'none';
+            loading.style.display = 'none';
+            battleLoading.style.display = 'none';
+        }
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none';
+    }
+}
+
+fileInput.addEventListener('change', function() {
+    if (this.files[0]) {
+        handleFileUpload(this.files[0]);
+    }
+});
+
+// Show loading when submitting to Flask (for normal form submission)
+uploadForm.addEventListener('submit', function(event) {
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert('Please select an image first!');
+        event.preventDefault();
+        return;
+    }
+    
+    const isBattle = battleModeInput.value === 'true';
+    
+    if (!isBattle) {
+        // Show normal loading (scouts emblem)
+        loading.style.display = 'block';
+        battleLoading.style.display = 'none';
+        predictionResult.style.display = 'none';
+    }
+    // For battle mode, we already handled the loading state in the button click handler
+});
+
+// Clear button functionality (client side only)
+clearBtn.addEventListener('click', function() {
+    fileInput.value = '';
+    previewContainer.style.display = 'none';
+    loading.style.display = 'none';
+    battleLoading.style.display = 'none';
+    predictionResult.style.display = 'none';
+    if (predictionText) {
+        predictionText.textContent = "ANALYSIS: --";
+    }
+    battleModeInput.value = 'false';
+});
+
+// Voting functionality
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.battle-vote-btn')) {
+        const battleOption = e.target.closest('.battle-option');
+        const voteCount = battleOption.querySelector('.vote-count');
+        const currentVotes = parseInt(voteCount.textContent) || 0;
+        voteCount.textContent = (currentVotes + 1) + ' votes';
+        
+        // Highlight the voted option
+        battleOption.style.background = 'rgba(212, 175, 55, 0.3)';
+        
+        // Check if we should show results (after 3 total votes)
+        const allVotes = document.querySelectorAll('.vote-count');
+        let totalVotes = 0;
+        allVotes.forEach(vc => totalVotes += parseInt(vc.textContent) || 0);
+        
+        if (totalVotes >= 3) {
+            showBattleResults();
+        }
+    }
+});
+
+function showBattleResults() {
+    const battleOptions = document.querySelectorAll('.battle-option');
+    let winner = null;
+    let maxVotes = 0;
+    
+    battleOptions.forEach(option => {
+        const votes = parseInt(option.querySelector('.vote-count').textContent) || 0;
+        if (votes > maxVotes) {
+            maxVotes = votes;
+            winner = option;
+        }
+    });
+    
+    if (winner) {
+        const winnerCaption = winner.querySelector('.battle-caption').textContent;
+        const resultsDiv = document.querySelector('.battle-results');
+        const winnerDisplay = document.querySelector('.winner-display');
+        
+        winner.classList.add('winner');
+        winnerDisplay.textContent = `"${winnerCaption}"`;
+        resultsDiv.style.display = 'block';
+        
+        // Scroll to results
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// History functionality
+function addToHistory(caption, imageSrc) {
+    const history = JSON.parse(localStorage.getItem('captionHistory') || '[]');
+    
+    const historyItem = {
+        caption: caption,
+        image: imageSrc,
+        date: new Date().toLocaleString()
+    };
+    
+    history.unshift(historyItem);
+    
+    // Keep only last 3 items
+    if (history.length > 3) {
+        history.pop();
+    }
+    
+    localStorage.setItem('captionHistory', JSON.stringify(history));
+    loadHistory();
+}
+
+function loadHistory() {
+    const history = JSON.parse(localStorage.getItem('captionHistory') || '[]');
+    
+    if (history.length > 0) {
+        historyItems.innerHTML = history.map(item => `
+            <div class="history-item">
+                <img src="${item.image}" alt="History image">
+                <div class="history-details">
+                    <p class="history-prediction">${item.caption}</p>
+                    <p class="history-confidence">${item.date}</p>
+                </div>
+            </div>
+        `).join('');
+    } else {
+        historyItems.innerHTML = '<p>No analysis reports yet</p>';
+    }
+}
+
+// On page load: show history + add latest caption (if any) from server
+window.addEventListener('load', function() {
+    loadHistory();
+
+    // Check if we have a new caption from Flask
+    const serverData = document.getElementById('server-data');
+    if (serverData) {
+        const caption = serverData.dataset.caption;
+        const imageUrl = serverData.dataset.imageUrl;
+        if (caption && imageUrl) {
+            addToHistory(caption, imageUrl);
+        }
+    }
+});
+
+const copyBtn = document.getElementById('copy-btn');
+const speakBtn = document.getElementById('speak-btn');
+
+// COPY caption
+if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+        const text = document.getElementById('prediction-text').textContent.replace('ANALYSIS: ', '');
+        navigator.clipboard.writeText(text).then(() => {
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> COPY';
+            }, 1200);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    });
+}
+
+// SPEAK caption
+if (speakBtn) {
+    speakBtn.addEventListener('click', () => {
+        const text = document.getElementById('prediction-text').textContent.replace('ANALYSIS: ', '');
+        if ('speechSynthesis' in window) {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "en-US";
+            utter.rate = 1;
+            speechSynthesis.speak(utter);
+        } else {
+            alert('Text-to-speech not supported in this browser');
+        }
+    });
+}
+    </script>
+</body>
+</html>
